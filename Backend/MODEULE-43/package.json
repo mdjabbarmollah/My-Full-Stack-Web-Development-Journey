@@ -1,0 +1,22 @@
+{
+  "name": "modeule-43",
+  "version": "0.0.1",
+  "description": "I am creating my first-ever server",
+  "license": "ISC",
+  "author": "Bathroom a Makorsar Rohosso",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@gravity-ui/uikit": "^8.0.0",
+    "@heroui/react": "^3.2.7",
+    "@heroui/styles": "^3.2.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@gravity-ui/icons": "^2.23.0"
+  }
+}
