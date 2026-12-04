@@ -1,0 +1,139 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+index.js
+package.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+node_modules
+.env
+</file>
+
+<file path="index.js">
+import express from "express";
+import cors from 'cors';
+import 'dotenv/config'
+import { MongoClient, ObjectId } from 'mongodb';
+
+
+const app = express();
+const port = process.env.PORT || 5000;
+
+app.use(cors());
+app.use(express.json());
+
+const client = new MongoClient(`mongodb+srv://${process.env.DB}:${process.env.DP}@backend-cluster.czuq5mc.mongodb.net/`);
+
+export async function connectToMongoDB() {
+  try {
+    await client.connect();
+    console.log('Successfully Connected to MongoDB');
+    return client;
+  }
+  catch (err) {
+    console.dir(err);
+  }
+}
+
+const connectedClient = await connectToMongoDB();
+const db = connectedClient.db('fru')
+
+const userses = db.collection('usersdata')
+
+app.get('/', (req, res) => {
+  res.send('Hello World!');
+});  
+
+app.get('/users',async (req, res) => {
+  const cursor = userses.find({});
+  const allusers = await cursor.toArray();
+  res.send (allusers)
+})
+
+app.get('/users/:id',async (req, res) => {
+  console.log(req.params)
+  const id = req.params.id
+  const query = { _id: new ObjectId(id) }
+  const result = await userses.findOne(query);
+  res.send(result)
+})
+
+app.post('/fontendusers', async (req, res)=> {
+  const newUser = req.body
+  const result =await userses.insertOne(newUser)
+  console.log('newUser data', newUser)
+  res.send(result)
+})
+
+app.listen(port, () => {
+  console.log(`Example app listening on port ${port}`);
+});
+</file>
+
+<file path="package.json">
+{
+  "name": "modeule-44",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "mongodb": "^7.8.0"
+  }
+}
+</file>
+
+</files>
